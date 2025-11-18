@@ -190,17 +190,21 @@
         transition: all 0.3s ease;
       }
 
+      /* PERBAIKAN UTAMA: Sidebar Mobile */
       @media (max-width: 1024px) {
         .sidebar {
           position: fixed;
-          top: 0;
+          top: 0px;
           left: -100%;
-          width: 85%;
+          width: 100%;
           max-width: 320px;
-          height: 100vh;
-          z-index: 50;
+          height: calc(100vh - 80px);
+          z-index: 2000;
           overflow-y: auto;
           box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+          border-radius: 0;
+          padding: 20px;
+          background-color: white;
         }
 
         .sidebar.active {
@@ -220,6 +224,43 @@
 
         .overlay.active {
           display: block;
+        }
+
+        /* Tambahkan jarak pada item filter di mobile */
+        .filter-section {
+          margin-bottom: 25px;
+          padding: 15px;
+          border-radius: 12px;
+          background-color: #f8fafc;
+        }
+
+        .layer-toggle {
+          margin-bottom: 15px;
+          padding: 12px;
+          border-radius: 8px;
+          background-color: white;
+        }
+
+        .filter-section h3 {
+          margin-bottom: 20px;
+          font-size: 1.1rem;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .sidebar {
+          position: static;
+          width: 100%;
+          height: auto;
+          max-height: none;
+          overflow-y: visible;
+        }
+
+        .filter-section {
+          margin-bottom: 20px;
+          padding: 15px;
+          border-radius: 12px;
+          background-color: #f8fafc;
         }
       }
 
@@ -312,12 +353,6 @@
         transition: all 0.5s ease;
       }
 
-      .filter-section {
-        border-radius: 12px;
-        padding: 15px;
-        margin-bottom: 15px;
-      }
-
       .btn-modern {
         border-radius: 10px;
         font-weight: 600;
@@ -360,8 +395,8 @@
 
       .sidebar {
         width: 100%;
-        height: auto;
-        max-height: 500px;
+        height: 100%;
+        max-height: 100vh;
         overflow-y: auto;
         grid-column: 1;
         grid-row: 1;
@@ -477,8 +512,8 @@
         }
 
         .sidebar {
-          width: 85%;
-          max-width: 300px;
+          width: 100%;
+          max-width: 320px;
         }
 
         .filter-section {
@@ -561,21 +596,16 @@
 
       /* PERBAIKAN DETAIL LOKASI OVERLAY */
       .location-detail-overlay {
-        position: absolute;
-        top: 0;
-        right: 0;
-        width: 0;
-        height: 100%;
+        display: none;
         background: white;
         z-index: 1000;
-        transition: width 0.3s ease;
-        overflow-y: auto;
+        /* overflow-y: auto; */
         box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
-        border-radius: 0 12px 12px 0;
+        border-radius: 12px;
       }
 
       .location-detail-overlay.active {
-        width: 350px;
+        display: block;
       }
 
       .map-overlay {
@@ -594,10 +624,57 @@
         display: block;
       }
 
-      @media (max-width: 768px) {
+      @media (min-width: 1024px) {
+        .location-detail-overlay {
+          position: absolute;
+          top: 43px;
+          right: 0;
+          width: 0;
+          height: 95%;
+          transition: width 0.3s ease;
+        }
+
         .location-detail-overlay.active {
+          width: 350px;
+        }
+      }
+
+      @media (max-width: 1023px) {
+        .map-and-detail-container {
+          height: auto;
+        }
+
+        .map-container {
+          height: 450px;
+        }
+
+        .location-detail-overlay {
+          position: static;
           width: 100%;
           border-radius: 12px;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+          margin-top: 1rem;
+        }
+
+        .location-detail-overlay.active {
+          width: 100%;
+        }
+
+        .map-overlay,
+        .map-overlay.active {
+          display: none !important;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .map-container {
+          height: 350px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .map-container {
+          height: 300px;
         }
       }
     </style>
@@ -716,8 +793,8 @@
       <div class="main-container">
         <!-- Sidebar Kiri: Panel Layer Data & Filter -->
         <div class="sidebar bg-white rounded-xl shadow-lg p-4">
-          <div class="flex justify-between items-center mb-4">
-            <h2 class="text-lg font-bold text-dark">Layer & Filter</h2>
+          <div class="flex justify-between items-center pt-16 mb-4">
+            <h2 class="text-lg font-bold">Layer & Filter</h2>
             <button id="close-sidebar" class="lg:hidden text-gray-500">
               <i class="fas fa-times text-base"></i>
             </button>
@@ -953,31 +1030,31 @@
 
             <!-- Overlay untuk menutup detail lokasi -->
             <div class="map-overlay" id="map-overlay"></div>
+          </div>
 
-            <!-- Detail Lokasi - Overlay di sisi kanan -->
-            <div class="location-detail-overlay" id="location-detail-overlay">
-              <div class="p-4 h-full overflow-y-auto">
-                <div
-                  class="flex items-center justify-between mb-4 sticky top-0 bg-white pb-4 border-b"
+          <!-- Detail Lokasi - Container terpisah -->
+          <div class="location-detail-overlay" id="location-detail-overlay">
+            <div class="p-4 h-full overflow-y-auto">
+              <div
+                class="flex items-center justify-between mb-4 top-0 bg-white pb-4 border-b"
+              >
+                <h2 class="text-lg font-bold text-dark">Detail Lokasi</h2>
+                <button
+                  id="close-detail"
+                  class="text-gray-500 hover:text-gray-700"
                 >
-                  <h2 class="text-lg font-bold text-dark">Detail Lokasi</h2>
-                  <button
-                    id="close-detail"
-                    class="text-gray-500 hover:text-gray-700"
-                  >
-                    <i class="fas fa-times text-base"></i>
-                  </button>
-                </div>
-                <div id="location-detail" class="space-y-4">
-                  <!-- Default state ketika belum ada lokasi dipilih -->
-                  <div class="text-center py-8">
-                    <i
-                      class="fas fa-map-marked-alt text-gray-300 text-4xl mb-3"
-                    ></i>
-                    <p class="text-gray-500 text-sm">
-                      Pilih lokasi di peta untuk melihat detail
-                    </p>
-                  </div>
+                  <i class="fas fa-times text-base"></i>
+                </button>
+              </div>
+              <div id="location-detail" class="space-y-4">
+                <!-- Default state ketika belum ada lokasi dipilih -->
+                <div class="text-center py-8">
+                  <i
+                    class="fas fa-map-marked-alt text-gray-300 text-4xl mb-3"
+                  ></i>
+                  <p class="text-gray-500 text-sm">
+                    Pilih lokasi di peta untuk melihat detail
+                  </p>
                 </div>
               </div>
             </div>
@@ -1650,9 +1727,11 @@
         locationDetail.innerHTML = "";
         locationDetail.appendChild(locationCard);
 
-        // Show location detail overlay and map overlay
+        // Show location detail overlay and map overlay conditionally
         locationDetailOverlay.classList.add("active");
-        mapOverlay.classList.add("active");
+        if (window.innerWidth >= 1024) {
+          mapOverlay.classList.add("active");
+        }
 
         // Store current location details
         currentLocationDetails = location;

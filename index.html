@@ -484,6 +484,13 @@
           padding: 1rem;
         }
       }
+
+      /* Fix horizontal scroll on mobile */
+      html,
+      body {
+        overflow-x: hidden;
+        max-width: 100%;
+      }
     </style>
   </head>
   <body class="bg-gray-50">
@@ -611,11 +618,6 @@
                 class="btn-accent text-dark font-semibold px-6 py-3 rounded-xl text-center shadow-lg text-base"
                 >Lihat Peta Pacitan</a
               >
-              <a
-                href="#"
-                class="bg-transparent border-2 border-white text-white font-semibold px-6 py-3 rounded-xl text-center hover:bg-white hover:text-primary transition text-base"
-                >Pelajari Lebih Lanjut</a
-              >
             </div>
           </div>
           <div
@@ -709,7 +711,7 @@
               Pacitan dengan layer data yang dapat disesuaikan.
             </p>
             <a
-              href="#"
+              href="peta-potensi.html"
               class="block w-full bg-primary/10 text-primary font-semibold py-2.5 rounded-xl text-center hover:bg-primary hover:text-white transition text-sm"
             >
               Jelajahi Peta
@@ -733,7 +735,7 @@
               potensi, aset, dan infrastruktur.
             </p>
             <a
-              href="#"
+              href="profil-desa.html"
               class="block w-full bg-primary/10 text-primary font-semibold py-2.5 rounded-xl text-center hover:bg-primary hover:text-white transition text-sm"
             >
               Lihat Profil Desa
@@ -757,7 +759,7 @@
               teknologi kecerdasan buatan.
             </p>
             <a
-              href="#"
+              href="peluang-investasi.html"
               class="block w-full bg-primary/10 text-primary font-semibold py-2.5 rounded-xl text-center hover:bg-primary hover:text-white transition text-sm"
             >
               Coba Analitik AI
@@ -1035,7 +1037,7 @@
 
         <div class="text-center mt-10" data-aos="fade-up">
           <a
-            href="#"
+            href="peluang-investasi.html"
             class="inline-flex items-center bg-transparent border-2 border-primary text-primary font-semibold px-5 py-2.5 rounded-xl hover:bg-primary hover:text-white transition text-sm"
           >
             Lihat Semua Peluang Investasi

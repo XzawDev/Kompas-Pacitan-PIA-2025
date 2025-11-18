@@ -44,7 +44,7 @@
 
       body {
         font-family: "Inter", sans-serif;
-        padding-top: 80px; /* Memberikan ruang untuk header fixed */
+        padding-top: 80px;
       }
 
       .gradient-bg {
@@ -109,7 +109,7 @@
       }
 
       #interactive-map {
-        height: 400px;
+        height: 100%;
         width: 100%;
         border-radius: 12px;
         z-index: 1;
@@ -120,6 +120,7 @@
         overflow: hidden;
         box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
         position: relative;
+        height: 100%;
       }
 
       .map-legend {
@@ -130,7 +131,7 @@
         border-radius: 8px;
         padding: 8px;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        z-index: 500; /* Diperbaiki z-index agar tidak menutupi navigasi */
+        z-index: 500;
       }
 
       .legend-item {
@@ -154,7 +155,6 @@
         background-color: #f1f5f9;
       }
 
-      /* Detail Lokasi: Hilangkan animasi hover */
       .location-card {
         border-radius: 12px;
         overflow: hidden;
@@ -169,7 +169,6 @@
         font-weight: 600;
       }
 
-      /* Custom scrollbar */
       ::-webkit-scrollbar {
         width: 6px;
       }
@@ -224,7 +223,6 @@
         }
       }
 
-      /* Improved card design */
       .card-hover {
         transition: all 0.4s ease;
         border-radius: 12px;
@@ -236,7 +234,6 @@
         box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
       }
 
-      /* Loading animation */
       .loading-spinner {
         border: 4px solid rgba(0, 0, 0, 0.1);
         border-left-color: #1a73e8;
@@ -252,11 +249,10 @@
         }
       }
 
-      /* Feature icon styles - Diperbaiki menjadi persegi */
       .feature-icon {
         width: 40px;
         height: 40px;
-        border-radius: 8px; /* Diubah dari 12px menjadi 8px agar lebih persegi */
+        border-radius: 8px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -269,7 +265,6 @@
         font-size: 1rem;
       }
 
-      /* Floating shapes for background */
       .floating-shape {
         position: absolute;
         border-radius: 50%;
@@ -313,19 +308,16 @@
         }
       }
 
-      /* Stats counter animation */
       .stats-counter {
         transition: all 0.5s ease;
       }
 
-      /* Improved filter styles - Background dihapus */
       .filter-section {
         border-radius: 12px;
         padding: 15px;
         margin-bottom: 15px;
       }
 
-      /* Improved button styles */
       .btn-modern {
         border-radius: 10px;
         font-weight: 600;
@@ -333,7 +325,6 @@
         transition: all 0.3s ease;
       }
 
-      /* Improved header styles */
       .header-modern {
         position: fixed;
         top: 0;
@@ -342,18 +333,91 @@
         background: rgba(255, 255, 255, 0.98);
         backdrop-filter: blur(10px);
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-        z-index: 9999; /* Z-index sangat tinggi untuk memastikan header selalu di atas */
+        z-index: 9999;
       }
 
-      /* Improved footer styles */
       .footer-modern {
         background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
       }
 
-      /* Mobile-specific improvements */
+      /* PERBAIKAN LAYOUT UTAMA */
+      .main-container {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        position: relative;
+      }
+
+      @media (min-width: 1024px) {
+        .main-container {
+          display: grid;
+          grid-template-columns: 300px 1fr;
+          grid-template-rows: 1fr;
+          gap: 1.5rem;
+          min-height: 700px;
+        }
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        max-height: 500px;
+        overflow-y: auto;
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      @media (min-width: 1024px) {
+        .sidebar {
+          height: 100%;
+          max-height: none;
+        }
+      }
+
+      .map-and-detail-container {
+        display: flex;
+        flex-direction: column;
+        height: 450px;
+        position: relative;
+        grid-column: 1;
+        grid-row: 2;
+      }
+
+      @media (min-width: 1024px) {
+        .map-and-detail-container {
+          grid-column: 2;
+          grid-row: 1;
+          height: 100%;
+          min-height: 700px;
+        }
+      }
+
+      /* Overlay untuk mobile sidebar */
+      .overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 40;
+      }
+
+      .overlay.active {
+        display: block;
+      }
+
+      @media (min-width: 1024px) {
+        .overlay {
+          display: none !important;
+        }
+      }
+
+      /* Responsive adjustments */
       @media (max-width: 768px) {
         body {
-          padding-top: 70px; /* Sesuaikan untuk mobile */
+          padding-top: 70px;
         }
 
         #interactive-map {
@@ -372,7 +436,7 @@
           bottom: 5px;
           right: 5px;
           padding: 6px;
-          z-index: 500; /* Tetap konsisten di semua resolusi */
+          z-index: 500;
         }
 
         .legend-item {
@@ -392,7 +456,7 @@
           width: 35px;
           height: 35px;
           margin-bottom: 10px;
-          border-radius: 6px; /* Sesuaikan untuk mobile */
+          border-radius: 6px;
         }
 
         .tips-section .feature-icon i {
@@ -449,7 +513,6 @@
         }
       }
 
-      /* NEW: Improved mobile header layout for map section */
       .map-header-mobile {
         display: flex;
         flex-direction: column;
@@ -494,6 +557,48 @@
 
       .filter-toggle-btn-mobile i {
         font-size: 1rem;
+      }
+
+      /* PERBAIKAN DETAIL LOKASI OVERLAY */
+      .location-detail-overlay {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 0;
+        height: 100%;
+        background: white;
+        z-index: 1000;
+        transition: width 0.3s ease;
+        overflow-y: auto;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        border-radius: 0 12px 12px 0;
+      }
+
+      .location-detail-overlay.active {
+        width: 350px;
+      }
+
+      .map-overlay {
+        display: none;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.3);
+        z-index: 999;
+        border-radius: 12px;
+      }
+
+      .map-overlay.active {
+        display: block;
+      }
+
+      @media (max-width: 768px) {
+        .location-detail-overlay.active {
+          width: 100%;
+          border-radius: 12px;
+        }
       }
     </style>
   </head>
@@ -607,14 +712,13 @@
         </p>
       </div>
 
-      <div class="flex flex-col xl:flex-row gap-4">
+      <!-- Main Layout Container -->
+      <div class="main-container">
         <!-- Sidebar Kiri: Panel Layer Data & Filter -->
-        <div
-          class="xl:w-1/4 sidebar bg-white rounded-xl shadow-lg p-4 card-hover"
-        >
+        <div class="sidebar bg-white rounded-xl shadow-lg p-4">
           <div class="flex justify-between items-center mb-4">
             <h2 class="text-lg font-bold text-dark">Layer & Filter</h2>
-            <button id="close-sidebar" class="xl:hidden text-gray-500">
+            <button id="close-sidebar" class="lg:hidden text-gray-500">
               <i class="fas fa-times text-base"></i>
             </button>
           </div>
@@ -808,8 +912,8 @@
         <!-- Overlay untuk mobile -->
         <div id="overlay" class="overlay"></div>
 
-        <!-- Peta Interaktif (Tengah) -->
-        <div class="xl:w-2/4">
+        <!-- Peta Interaktif dan Detail Lokasi -->
+        <div class="map-and-detail-container">
           <!-- Header Peta - Layout diperbaiki untuk mobile -->
           <div class="map-header-mobile mb-4">
             <h2 class="text-lg md:text-xl font-bold text-dark mb-2 lg:mb-0">
@@ -817,7 +921,7 @@
             </h2>
             <button
               id="toggle-sidebar"
-              class="filter-toggle-btn-mobile xl:hidden"
+              class="filter-toggle-btn-mobile lg:hidden"
             >
               <i class="fas fa-layer-group"></i> Filter & Layer
             </button>
@@ -846,22 +950,36 @@
                 </div>
               </div>
             </div>
-          </div>
-        </div>
 
-        <!-- Sidebar Kanan: Panel Info Lokasi - Hilangkan animasi hover -->
-        <div class="xl:w-1/4 bg-white rounded-xl shadow-lg p-4">
-          <div class="flex items-center mb-4">
-            <h2 class="text-lg font-bold text-dark">Detail Lokasi</h2>
-          </div>
+            <!-- Overlay untuk menutup detail lokasi -->
+            <div class="map-overlay" id="map-overlay"></div>
 
-          <div id="location-detail" class="space-y-4">
-            <!-- Default state ketika belum ada lokasi dipilih -->
-            <div class="text-center py-8">
-              <i class="fas fa-map-marked-alt text-gray-300 text-4xl mb-3"></i>
-              <p class="text-gray-500 text-sm">
-                Pilih lokasi di peta untuk melihat detail
-              </p>
+            <!-- Detail Lokasi - Overlay di sisi kanan -->
+            <div class="location-detail-overlay" id="location-detail-overlay">
+              <div class="p-4 h-full overflow-y-auto">
+                <div
+                  class="flex items-center justify-between mb-4 sticky top-0 bg-white pb-4 border-b"
+                >
+                  <h2 class="text-lg font-bold text-dark">Detail Lokasi</h2>
+                  <button
+                    id="close-detail"
+                    class="text-gray-500 hover:text-gray-700"
+                  >
+                    <i class="fas fa-times text-base"></i>
+                  </button>
+                </div>
+                <div id="location-detail" class="space-y-4">
+                  <!-- Default state ketika belum ada lokasi dipilih -->
+                  <div class="text-center py-8">
+                    <i
+                      class="fas fa-map-marked-alt text-gray-300 text-4xl mb-3"
+                    ></i>
+                    <p class="text-gray-500 text-sm">
+                      Pilih lokasi di peta untuk melihat detail
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1221,6 +1339,30 @@
         overlay.classList.remove("active");
       });
 
+      // Close location detail
+      document
+        .getElementById("close-detail")
+        .addEventListener("click", function () {
+          closeLocationDetail();
+        });
+
+      // Close location detail when clicking on map overlay
+      document
+        .getElementById("map-overlay")
+        .addEventListener("click", function () {
+          closeLocationDetail();
+        });
+
+      function closeLocationDetail() {
+        const locationDetailOverlay = document.getElementById(
+          "location-detail-overlay"
+        );
+        const mapOverlay = document.getElementById("map-overlay");
+
+        locationDetailOverlay.classList.remove("active");
+        mapOverlay.classList.remove("active");
+      }
+
       // Initialize filter dropdowns
       function initializeFilters() {
         const kecamatanFilter = document.getElementById("kecamatan-filter");
@@ -1356,10 +1498,10 @@
             html: `<div style="background-color: ${
               pinColors[location.type]
             }; width: 24px; height: 24px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); position: relative; box-shadow: 0 2px 4px rgba(0,0,0,0.3);">
-                             <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg); color: white; font-size: 10px;">
-                               <i class="fas fa-map-pin"></i>
-                             </div>
-                           </div>`,
+                                 <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg); color: white; font-size: 10px;">
+                                   <i class="fas fa-map-pin"></i>
+                                 </div>
+                               </div>`,
             iconSize: [24, 24],
             iconAnchor: [12, 24],
           });
@@ -1375,22 +1517,24 @@
           markers.push(marker);
 
           marker.bindPopup(`
-                    <div class="p-2">
-                        <h3 class="font-bold text-sm">${location.title}</h3>
-                        <div class="flex items-center mb-1 mt-1">
-                            <div class="w-2 h-2 rounded-full mr-1" style="background-color: ${
-                              pinColors[location.type]
-                            }"></div>
-                            <span class="text-xs font-medium">${
-                              location.type
-                            }</span>
-                        </div>
-                        <p class="text-xs mt-1">${location.description.substring(
-                          0,
-                          80
-                        )}...</p>
-                    </div>
-                `);
+                            <div class="p-2">
+                                <h3 class="font-bold text-sm">${
+                                  location.title
+                                }</h3>
+                                <div class="flex items-center mb-1 mt-1">
+                                    <div class="w-2 h-2 rounded-full mr-1" style="background-color: ${
+                                      pinColors[location.type]
+                                    }"></div>
+                                    <span class="text-xs font-medium">${
+                                      location.type
+                                    }</span>
+                                </div>
+                                <p class="text-xs mt-1">${location.description.substring(
+                                  0,
+                                  80
+                                )}...</p>
+                            </div>
+                        `);
 
           // Add click event to show details in right panel
           marker.on("click", function () {
@@ -1402,100 +1546,113 @@
       // Function to show location details in right panel
       function showLocationDetails(location) {
         const locationDetail = document.getElementById("location-detail");
+        const locationDetailOverlay = document.getElementById(
+          "location-detail-overlay"
+        );
+        const mapOverlay = document.getElementById("map-overlay");
 
-        // Create location card - tanpa animasi hover
+        // Create location card
         const locationCard = document.createElement("div");
-        locationCard.className =
-          "bg-white border border-gray-200 rounded-xl overflow-hidden";
+        locationCard.className = "space-y-4";
         locationCard.innerHTML = `
-          <div class="h-40 bg-gray-200 bg-cover bg-center" style="background-image: url('${
-            location.image
-          }')"></div>
-          <div class="p-4">
-            <div class="flex justify-between items-start mb-2">
-              <h3 class="font-bold text-lg text-dark">${location.title}</h3>
-              <span class="text-xs font-medium px-2 py-1 rounded-full text-white" style="background-color: ${getTypeColor(
-                location.type
-              )}">${location.type}</span>
-            </div>
-            <p class="text-gray-600 mb-4 text-sm">${location.description}</p>
-            
-            <div class="space-y-3">
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <h4 class="font-medium text-gray-700 text-xs mb-1">Nilai Potensi</h4>
-                  <p class="text-dark font-semibold text-sm">${
-                    location.potential
-                  }</p>
-                </div>
-                <div>
-                  <h4 class="font-medium text-gray-700 text-xs mb-1">Akses Jalan</h4>
-                  <p class="text-dark font-semibold text-sm">${
-                    location.access
-                  }</p>
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <h4 class="font-medium text-gray-700 text-xs mb-1">Jarak Dari Kecamatan</h4>
-                  <p class="text-dark font-semibold text-sm">${
-                    location.distance
-                  }</p>
-                </div>
-                <div>
-                  <h4 class="font-medium text-gray-700 text-xs mb-1">Kecamatan</h4>
-                  <p class="text-dark font-semibold text-sm">${
-                    location.kecamatan
-                  }</p>
-                </div>
-              </div>
+              <div class="h-40 bg-gray-200 bg-cover bg-center rounded-lg" style="background-image: url('${
+                location.image
+              }')"></div>
               <div>
-                <h4 class="font-medium text-gray-700 text-xs mb-1">Desa</h4>
-                <p class="text-dark font-semibold text-sm">${location.desa}</p>
-              </div>
-              
-              <!-- Rekomendasi AI -->
-              <div class="bg-blue-50 p-3 rounded-lg border border-blue-100">
-                <h4 class="font-semibold text-blue-800 text-sm mb-2">Rekomendasi AI</h4>
-                <div class="space-y-2">
-                  <div>
-                    <p class="text-xs text-blue-700 font-medium mb-1">Tingkat Kelayakan Lokasi</p>
-                    <div class="w-full bg-gray-200 rounded-full h-2 mt-1">
-                      <div class="bg-green-500 h-2 rounded-full" style="width: ${
-                        location.feasibility
-                      }%"></div>
+                <div class="flex justify-between items-start mb-2">
+                  <h3 class="font-bold text-lg text-dark">${location.title}</h3>
+                  <span class="text-xs font-medium px-2 py-1 rounded-full text-white" style="background-color: ${getTypeColor(
+                    location.type
+                  )}">${location.type}</span>
+                </div>
+                <p class="text-gray-600 mb-4 text-sm">${
+                  location.description
+                }</p>
+                
+                <div class="space-y-3">
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <h4 class="font-medium text-gray-700 text-xs mb-1">Nilai Potensi</h4>
+                      <p class="text-dark font-semibold text-sm">${
+                        location.potential
+                      }</p>
                     </div>
-                    <p class="text-xs text-blue-700 mt-1">${
-                      location.feasibility
-                    }% - ${getFeasibilityText(location.feasibility)}</p>
+                    <div>
+                      <h4 class="font-medium text-gray-700 text-xs mb-1">Akses Jalan</h4>
+                      <p class="text-dark font-semibold text-sm">${
+                        location.access
+                      }</p>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <h4 class="font-medium text-gray-700 text-xs mb-1">Jarak Dari Kecamatan</h4>
+                      <p class="text-dark font-semibold text-sm">${
+                        location.distance
+                      }</p>
+                    </div>
+                    <div>
+                      <h4 class="font-medium text-gray-700 text-xs mb-1">Kecamatan</h4>
+                      <p class="text-dark font-semibold text-sm">${
+                        location.kecamatan
+                      }</p>
+                    </div>
                   </div>
                   <div>
-                    <p class="text-xs text-blue-700 font-medium mb-1">Sektor Ideal</p>
-                    <p class="text-xs text-blue-700">${location.idealSector}</p>
-                  </div>
-                  <div>
-                    <p class="text-xs text-blue-700 font-medium mb-1">Risiko & Peluang</p>
-                    <p class="text-xs text-blue-700">${
-                      location.risksOpportunities
+                    <h4 class="font-medium text-gray-700 text-xs mb-1">Desa</h4>
+                    <p class="text-dark font-semibold text-sm">${
+                      location.desa
                     }</p>
                   </div>
+                  
+                  <!-- Rekomendasi AI -->
+                  <div class="bg-blue-50 p-3 rounded-lg border border-blue-100">
+                    <h4 class="font-semibold text-blue-800 text-sm mb-2">Rekomendasi AI</h4>
+                    <div class="space-y-2">
+                      <div>
+                        <p class="text-xs text-blue-700 font-medium mb-1">Tingkat Kelayakan Lokasi</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mt-1">
+                          <div class="bg-green-500 h-2 rounded-full" style="width: ${
+                            location.feasibility
+                          }%"></div>
+                        </div>
+                        <p class="text-xs text-blue-700 mt-1">${
+                          location.feasibility
+                        }% - ${getFeasibilityText(location.feasibility)}</p>
+                      </div>
+                      <div>
+                        <p class="text-xs text-blue-700 font-medium mb-1">Sektor Ideal</p>
+                        <p class="text-xs text-blue-700">${
+                          location.idealSector
+                        }</p>
+                      </div>
+                      <div>
+                        <p class="text-xs text-blue-700 font-medium mb-1">Risiko & Peluang</p>
+                        <p class="text-xs text-blue-700">${
+                          location.risksOpportunities
+                        }</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="mt-4 pt-3 border-t border-gray-200">
+                  <button
+                    class="w-full bg-primary text-white font-semibold py-2 rounded-lg hover:bg-blue-700 transition btn-modern text-sm"
+                  >
+                    <i class="fas fa-download mr-1"></i> Unduh Data Lengkap
+                  </button>
                 </div>
               </div>
-            </div>
-            
-            <div class="mt-4 pt-3 border-t border-gray-200">
-              <button
-                class="w-full bg-primary text-white font-semibold py-2 rounded-lg hover:bg-blue-700 transition btn-modern text-sm"
-              >
-                <i class="fas fa-download mr-1"></i> Unduh Data Lengkap
-              </button>
-            </div>
-          </div>
-        `;
+            `;
 
         // Replace content in location detail
         locationDetail.innerHTML = "";
         locationDetail.appendChild(locationCard);
+
+        // Show location detail overlay and map overlay
+        locationDetailOverlay.classList.add("active");
+        mapOverlay.classList.add("active");
 
         // Store current location details
         currentLocationDetails = location;
